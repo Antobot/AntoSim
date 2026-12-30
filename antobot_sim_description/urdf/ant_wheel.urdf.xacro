@@ -14,6 +14,8 @@
 
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
 
+  <xacro:property name="ant_wheel_radius" value="0.16"/>
+
   <xacro:macro name="ant_wheel" 
                params="name:=''
                        originX:=''
@@ -42,7 +44,7 @@
       </visual>
       <collision>
         <geometry>
-					<cylinder length="0.11" radius="0.16" />
+					<cylinder length="0.11" radius="${ant_wheel_radius}" />
 				</geometry>
         <origin xyz="0 ${centreOffset} 0" rpy="${M_PI/2} 0 0" />
       </collision>
