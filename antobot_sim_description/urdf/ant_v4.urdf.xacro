@@ -59,10 +59,13 @@
     <!-- Wheels link -->
     
     <xacro:include filename="$(find antobot_sim_description)/urdf/ant_wheel.urdf.xacro"/>
-    <xacro:ant_wheel name='left_front' originX='0.26' originY='0.26' originZ='-0.013975' rotZ='${M_PI}' centreOffset='0.06'/>
-    <xacro:ant_wheel name='left_rear' originX='-0.26' originY='0.26' originZ='-0.013975' rotZ='${M_PI}' centreOffset='0.06'/>
-    <xacro:ant_wheel name='right_rear' originX='-0.26' originY='-0.26' originZ='-0.013975' rotZ='0' centreOffset='-0.06'/>
-    <xacro:ant_wheel name='right_front' originX='0.26' originY='-0.26' originZ='-0.013975' rotZ='0' centreOffset='-0.06'/>
+    <!-- The wheel collision centres sit outboard of the joint origins. -->
+    <xacro:property name="wheel_joint_y" value="0.26"/>
+    <xacro:property name="wheel_centre_offset" value="0.06"/>
+    <xacro:ant_wheel name='left_front' originX='0.26' originY='${wheel_joint_y}' originZ='-0.013975' rotZ='${M_PI}' centreOffset='${wheel_centre_offset}'/>
+    <xacro:ant_wheel name='left_rear' originX='-0.26' originY='${wheel_joint_y}' originZ='-0.013975' rotZ='${M_PI}' centreOffset='${wheel_centre_offset}'/>
+    <xacro:ant_wheel name='right_rear' originX='-0.26' originY='${-wheel_joint_y}' originZ='-0.013975' rotZ='0' centreOffset='${-wheel_centre_offset}'/>
+    <xacro:ant_wheel name='right_front' originX='0.26' originY='${-wheel_joint_y}' originZ='-0.013975' rotZ='0' centreOffset='${-wheel_centre_offset}'/>
 
 
     <gazebo>
@@ -73,8 +76,8 @@
         <left_joint>wheel_left_rear_joint</left_joint>
         <right_joint>wheel_right_front_joint</right_joint>
         <right_joint>wheel_right_rear_joint</right_joint>
-        <wheel_separation>1.25</wheel_separation>
-        <wheel_radius>0.3</wheel_radius>
+        <wheel_separation>${2 * (wheel_joint_y + wheel_centre_offset)}</wheel_separation>
+        <wheel_radius>${ant_wheel_radius}</wheel_radius>
         <odom_publish_frequency>20</odom_publish_frequency>
         <publish_odom>true</publish_odom>
         <odom_topic>/odom</odom_topic>
